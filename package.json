@@ -1,0 +1,14 @@
+{
+  "name": "jx3-wbl-helper",
+  "version": "1.0.0",
+  "description": "剑网3万宝楼角色批量关注 & 手机日历/闹钟助手（H5 + Playwright 自动化）",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "playwright-core": "^1.52.0"
+  }
+}
