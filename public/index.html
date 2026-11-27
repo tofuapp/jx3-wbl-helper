@@ -18,54 +18,24 @@
           <span class="brand-badge">剑三</span>
           <div>
             <h1>万宝楼角色助手</h1>
-            <p class="subtitle">批量关注角色 · iOS/Android 手机提醒</p>
+            <p class="subtitle">纯前端零后端 · 一键直达关注 · iOS/安卓提醒</p>
           </div>
         </div>
-        <div class="topbar-actions">
-          <button id="btnOpenConn" class="chip-btn" type="button">
-            <span id="connDot" class="conn-dot dot-idle"></span>
-            <span id="connLabel">连接设置</span>
-          </button>
-          <button id="btnOpenRemoteTop" class="chip-btn" type="button">远程画面</button>
-        </div>
+        <a
+          class="chip-btn"
+          href="https://m.seasunwbl.com/jx3/login.html?goods_type=2&redirect=/jx3/role-list.html"
+          target="_blank"
+          rel="noopener"
+        >登录万宝楼 ↗</a>
       </div>
     </header>
 
     <main class="content">
-      <!-- 云端托管未配后端时的引导提示 -->
-      <section id="cloudBanner" class="cloud-banner hidden">
-        <div>
-          <strong>☁️ 当前运行在云端静态页（GitHub Pages）</strong>
-          <p>请先配置你本机电脑的内网穿透 HTTPS 地址和访问密钥，以启用自动登录与批量关注（下方清单解析与复制闹钟离线也可用）。</p>
-        </div>
-        <button id="btnBannerSetup" class="btn btn-primary btn-sm" type="button">去连接电脑</button>
-      </section>
-
-      <!-- 第一步：万宝楼授权登录 -->
-      <section class="card" id="secAuth">
-        <div class="card-head">
-          <div class="step-title">
-            <span class="step-num">1</span>
-            <h2>万宝楼授权登录（登录一次持久保存）</h2>
-          </div>
-          <span id="authStatusBadge" class="status-pill status-idle">未检测</span>
-        </div>
-        <p class="card-desc">
-          通过你本机电脑上的独立浏览器完成登录，登录状态保存在电脑本地 <code>data/browser-profile</code>，后续打开无需重复登录。
-        </p>
-        <div class="btn-row">
-          <button id="btnStartLogin" class="btn btn-primary" type="button">打开万宝楼授权登录</button>
-          <button id="btnCheckLogin" class="btn btn-outline" type="button">检测登录态</button>
-          <button id="btnResetLogin" class="btn btn-ghost-danger" type="button">重置</button>
-        </div>
-        <div id="authMessage" class="hint-line"></div>
-      </section>
-
-      <!-- 第二步：粘贴角色清单 -->
+      <!-- 第一步：粘贴角色清单 -->
       <section class="card" id="secSchedule">
         <div class="card-head">
           <div class="step-title">
-            <span class="step-num">2</span>
+            <span class="step-num">1</span>
             <h2>粘贴角色时间编码表</h2>
           </div>
           <div class="mini-actions">
@@ -87,66 +57,44 @@
         ></textarea>
 
         <div id="parseWarnings" class="warning-box hidden"></div>
+      </section>
+
+      <!-- 第二步：一键直达角色页关注 -->
+      <section class="card" id="secFollow">
+        <div class="card-head">
+          <div class="step-title">
+            <span class="step-num">2</span>
+            <h2>一键直达万宝楼关注</h2>
+          </div>
+          <span id="visitedPill" class="status-pill status-idle">已点 0/0</span>
+        </div>
+
+        <p class="card-desc">
+          先在手机浏览器登录一次万宝楼，然后点击下方角色卡片的<strong>「直达关注」</strong>，免输 19 位编号直接进详情页点关注，返回后会自动标记已处理。
+        </p>
+
+        <div class="btn-row" style="margin-bottom: 10px;">
+          <button id="btnOpenNext" class="btn btn-primary" type="button">⚡ 打开下一条未关注角色</button>
+          <button id="btnResetVisited" class="btn btn-outline btn-sm" type="button">重置已点标记</button>
+        </div>
 
         <div class="list-toolbar">
           <label class="check-all">
             <input type="checkbox" id="chkSelectAll" checked />
-            <span>全选（已解析 <strong id="parsedCount">0</strong> 条，已选 <strong id="selectedCount">0</strong> 条）</span>
+            <span>勾选导出提醒（共 <strong id="parsedCount">0</strong> 条，已选 <strong id="selectedCount">0</strong> 条）</span>
           </label>
         </div>
 
         <div id="parsedList" class="item-list">
-          <div class="empty-state">粘贴上方信息表后，将自动实时识别日期、时间、19位角色编码与名称</div>
+          <div class="empty-state">在上方粘贴信息表后，将自动识别日期、时间、19位角色编码与名称</div>
         </div>
       </section>
 
-      <!-- 第三步：批量关注 -->
-      <section class="card" id="secActions">
-        <div class="card-head">
-          <div class="step-title">
-            <span class="step-num">3</span>
-            <h2>自动关注角色</h2>
-          </div>
-          <span id="taskStatusBadge" class="status-pill status-idle">待机</span>
-        </div>
-
-        <div class="mode-switch">
-          <label class="mode-option">
-            <input type="radio" name="followMode" value="direct_detail" checked />
-            <span>
-              <strong>极速直达详情页</strong>
-              <small>按编号直开角色详情页点关注（最快最稳）</small>
-            </span>
-          </label>
-          <label class="mode-option">
-            <input type="radio" name="followMode" value="role_filter" />
-            <span>
-              <strong>角色筛选查询模式</strong>
-              <small>模拟进角色页 → 点筛选 → 填编号查询 → 点关注</small>
-            </span>
-          </label>
-        </div>
-
-        <div class="btn-row">
-          <button id="btnRunFollow" class="btn btn-primary btn-lg" type="button">一键批量关注选中角色</button>
-          <button id="btnStopFollow" class="btn btn-danger hidden" type="button">停止执行</button>
-        </div>
-
-        <div id="taskProgressWrap" class="progress-wrap hidden">
-          <div class="progress-bar-bg">
-            <div id="taskProgressBar" class="progress-bar-fill" style="width: 0%"></div>
-          </div>
-          <div id="taskProgressText" class="progress-text">准备中...</div>
-        </div>
-
-        <div id="taskLogBox" class="log-box hidden"></div>
-      </section>
-
-      <!-- 第四步：设定手机时钟 / 日历提醒 -->
+      <!-- 第三步：设定手机时钟 / 日历提醒 -->
       <section class="card" id="secAlarm">
         <div class="card-head">
           <div class="step-title">
-            <span class="step-num">4</span>
+            <span class="step-num">3</span>
             <h2>设定手机时钟 / 提醒（iOS & Android）</h2>
           </div>
         </div>
@@ -164,8 +112,9 @@
 
         <div class="alarm-actions">
           <button id="btnExportIcs" class="btn btn-accent btn-lg" type="button">
-            📅 一键批量导入手机日历提醒（iOS / 安卓通用）
+            📅 一键导出手机日历提醒（.ics，iOS / 安卓通用）
           </button>
+          <p class="tiny-hint">iPhone Safari 下载后，点地址栏「下载」图标打开文件即可一键「全部添加到日历」；安卓下载后点击文件用系统日历打开。</p>
 
           <div class="btn-row">
             <button id="btnIosShortcut" class="btn btn-outline" type="button">⏰ iPhone 快捷指令建原生闹钟</button>
@@ -186,106 +135,25 @@
         </div>
 
         <details class="guide-box">
-          <summary>📖 如何一键写入 iPhone / 安卓原生「时钟」闹钟？</summary>
+          <summary>📖 iPhone 一键写入原生「时钟」闹钟配置教程（只需配一次）</summary>
           <div class="guide-content">
-            <p><strong>1. 推荐通用方式（iOS & Android 零配置）：</strong><br />
-            直接点上方<strong>「一键批量导入手机日历提醒」</strong>，会弹出系统原生“添加全部日程”窗口，每条自动带提前响铃和万宝楼直达链接，锁屏也会准时强提醒。</p>
-            <p><strong>2. iPhone 写入原生「时钟」闹钟（一次配置）：</strong><br />
-            打开 iPhone 自带「快捷指令」App → 新建快捷指令，命名为 <code>万宝楼批量闹钟</code>，添加 3 步操作：<br />
-            ① <code>分割文本</code>：按「新行」分割「快捷指令输入」<br />
-            ② <code>重复每一项</code>（重复项目）：按 <code>|</code> 分割，取第 1 项作为时间、第 2 项作为标签<br />
-            ③ 在循环内添加 <code>创建闹钟</code>（时间选第 1 项，标签选第 2 项）<br />
-            配置好后，在本页点「iPhone 快捷指令建原生闹钟」即可一次性创建全部原生闹钟。</p>
+            <p>打开 iPhone 自带「快捷指令」App → 新建快捷指令，命名为 <code>万宝楼批量闹钟</code>，添加 3 步操作：</p>
+            <p>
+              ① <code>分割文本</code>：按「新行」分割「快捷指令输入」<br />
+              ② <code>重复每一项</code>（重复项目）：按 <code>|</code> 分割，取第 1 项为时间、第 2 项为标签<br />
+              ③ 在循环内添加 <code>创建闹钟</code>（时间选第 1 项，标签选第 2 项）
+            </p>
+            <p>配置好后，以后每次粘贴新清单，只需点本页「iPhone 快捷指令建原生闹钟」即可一次性写入系统闹钟。</p>
           </div>
         </details>
       </section>
     </main>
   </div>
 
-  <!-- 后端服务器连接设置弹窗 -->
-  <div id="connModal" class="modal hidden" role="dialog" aria-modal="true">
-    <div class="modal-sheet conn-sheet">
-      <div class="modal-header">
-        <h3>连接本机电脑后端</h3>
-        <button id="btnCloseConn" class="icon-close" type="button" aria-label="关闭">✕</button>
-      </div>
-      <div class="conn-body">
-        <p class="card-desc">
-          若当前页面托管在 <strong>GitHub Pages</strong>，请填入电脑端 <code>start-cloud.ps1</code> 打印的 <strong>HTTPS 穿透地址</strong>与<strong>访问密钥</strong>；若直接在局域网或穿透域名访问，留空即可。
-        </p>
-
-        <div class="form-group">
-          <label for="apiBaseInput">后端服务器地址（HTTPS）</label>
-          <input id="apiBaseInput" type="url" class="text-input" placeholder="https://xxxx.trycloudflare.com（本地同源留空）" autocomplete="off" />
-        </div>
-
-        <div class="form-group">
-          <label for="accessTokenInput">访问密钥（ACCESS_TOKEN）</label>
-          <input id="accessTokenInput" type="password" class="text-input" placeholder="电脑端启动脚本显示的访问密钥" autocomplete="off" />
-        </div>
-
-        <div id="connTestResult" class="hint-line"></div>
-
-        <div class="btn-row" style="margin-top: 14px;">
-          <button id="btnSaveConn" class="btn btn-primary" type="button">保存并测试连接</button>
-          <button id="btnResetConn" class="btn btn-outline" type="button">恢复本地直连</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 远程浏览器交互弹窗 -->
-  <div id="remoteModal" class="modal hidden" role="dialog" aria-modal="true">
-    <div class="modal-sheet">
-      <div class="modal-header">
-        <div>
-          <h3>远程万宝楼窗口</h3>
-          <p id="remoteUrlLabel" class="remote-url">连接中...</p>
-        </div>
-        <button id="btnCloseRemote" class="icon-close" type="button" aria-label="关闭">✕</button>
-      </div>
-
-      <div class="remote-toolbar">
-        <button id="btnGoLogin" class="mini-pill" type="button">登录页</button>
-        <button id="btnGoRoleList" class="mini-pill" type="button">角色列表</button>
-        <button id="btnRemoteReload" class="mini-pill" type="button">刷新</button>
-        <button id="btnScrollUp" class="mini-pill" type="button">↑ 上滑</button>
-        <button id="btnScrollDown" class="mini-pill" type="button">↓ 下滑</button>
-        <button id="btnDoneLogin" class="mini-pill pill-success" type="button">✓ 验证登录</button>
-      </div>
-
-      <div class="remote-stage-wrap">
-        <div id="remoteStage" class="remote-stage">
-          <img id="remoteScreen" alt="万宝楼实时画面" draggable="false" />
-          <div id="tapIndicator" class="tap-indicator hidden"></div>
-        </div>
-      </div>
-
-      <div class="remote-input-bar">
-        <input id="remoteTextInput" type="text" placeholder="先点画面输入框，再在此输入账号/密码..." autocomplete="off" />
-        <button id="btnSendText" class="btn btn-primary btn-sm" type="button">输入</button>
-        <button id="btnSendBackspace" class="btn btn-outline btn-sm" type="button">退格</button>
-      </div>
-      <p class="remote-tip">提示：直接轻触画面点击按钮，或按住拖动完成滑块验证；登录成功后点右上「✓ 验证登录」即可关闭。</p>
-    </div>
-  </div>
-
-  <!-- 单条执行截图查看弹窗 -->
-  <div id="shotModal" class="modal hidden" role="dialog" aria-modal="true">
-    <div class="modal-sheet shot-sheet">
-      <div class="modal-header">
-        <h3 id="shotModalTitle">执行页面截图</h3>
-        <button id="btnCloseShot" class="icon-close" type="button" aria-label="关闭">✕</button>
-      </div>
-      <div class="shot-body">
-        <img id="shotImage" alt="商品操作截图" />
-      </div>
-    </div>
-  </div>
-
   <div id="toast" class="toast hidden"></div>
 
   <script src="./parser.js"></script>
+  <script src="./ics.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>
